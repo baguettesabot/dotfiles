@@ -1,23 +1,15 @@
 return {
 	"nvim-treesitter/nvim-treesitter",
+	branch = "main",
 	config = function()
+		local ts = require('nvim-treesitter')
 		require("nvim-treesitter.install").prefer_git = true
-		require("nvim-treesitter").setup()
-		require("nvim-treesitter.configs").setup {
-			ensure_installed = { "c", "lua", "vim", "vimdoc", "query", "java", "python", "cpp"},
-
-			sync_install = false,
+		ts.install({ "c", "lua", "vim", "vimdoc", "query", "java", "python", "cpp" })
+		require("nvim-treesitter.config").setup({
 			auto_install = true,
-			ignore_install = {},
-
-			highlight = {
-				enable = true,
-				disable = {}
-			},
-
-			indent = {
-				enable = true
-			}
-		}
+			highlight = { enable = true },
+			indent = { enable = true },
+			endwise = { enable = true }
+		})
 	end
 }
