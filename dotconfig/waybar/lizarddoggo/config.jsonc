@@ -20,7 +20,7 @@
         "hyprland/workspaces",
     ],
     "modules-right": [
-        "mpd",
+        // "mpd",
         // "idle_inhibitor",
         "power-profiles-daemon",
         // "cpu",
