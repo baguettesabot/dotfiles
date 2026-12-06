@@ -18,11 +18,10 @@ return {
 			vim.fn.sign_define(hl, { text = icon, texthl = hl, numhl = "" })
 		end
 
-		local clangd_opts = {}
-		if not vim.lsp.is_enabled('clangd') then
-			vim.lsp.enable('clangd', clangd_opts)
-		end
-
-
+		--local clangd_opts = {}
+		--if not vim.lsp.is_enabled('clangd') then
+		--	vim.lsp.enable('clangd', clangd_opts)
+		--end
+		vim.lsp.enable({ 'clangd', 'lua_ls', 'pyright' })
 	end
 }
